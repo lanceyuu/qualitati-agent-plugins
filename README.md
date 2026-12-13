@@ -1,6 +1,6 @@
 # QualiTaTi for AI agents
 
-Run **AI-moderated interviews, conversational surveys and qualitative analysis** on [QualiTaTi](https://qualitati.com) from Claude Code, Codex, OpenCode, Cursor, Claude Desktop or any MCP client.
+Run **AI-moderated interviews, conversational surveys and qualitative analysis** on [QualiTaTi](https://qualitati.com) from Claude Code, Codex, OpenCode, Cursor, Claude Desktop, Antigravity or any MCP client.
 
 One hosted [MCP](https://modelcontextprotocol.io) server does the work; this repo packages it as an installable plugin for the tools that have plugin systems and documents the one-line config for the rest. The plugin adds three skills that teach the agent QualiTaTi's workflows (setting up an interview study, building a survey, reading results) and two slash commands.
 
@@ -89,6 +89,22 @@ Custom connectors cannot send a fixed header yet, so bridge with `mcp-remote` in
 }
 ```
 
+### Antigravity
+
+Add the server to Antigravity's MCP config (`~/.gemini/config/mcp_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "qualitati": {
+      "serverUrl": "https://api.qualitati.com/mcp"
+    }
+  }
+}
+```
+
+Then click **Authenticate** next to `qualitati` and approve the QualiTaTi page (OAuth, no API key). If Antigravity asks for a code, paste the one its sign-in page shows into **Paste auth code** and press **Submit**. This repo is also an Antigravity plugin: `.antigravity-plugin/plugin.json` plus `mcp_config.json`.
+
 ### MCP Registry
 
 Listed as `io.github.lanceyuu/qualitati` on the official [MCP Registry](https://registry.modelcontextprotocol.io) (`server.json` in this repo), so registry-aware clients and directories find it without any of the above.
@@ -115,6 +131,8 @@ One plugin, two package layouts, shared skills:
 .codex-plugin/plugin.json           Codex plugin manifest (mcpServers -> ./mcp.json, so Codex reads the bearer_token_env_var form)
 plugin.json  mcp.json               Codex / Agent Plugins (Open Plugins) manifest + MCP config
 .mcp.json                           Claude Code MCP config
+.antigravity-plugin/plugin.json     Antigravity plugin manifest
+mcp_config.json                     Antigravity MCP config (serverUrl, OAuth sign-in)
 skills/  commands/  assets/         shared
 server.json                         MCP Registry entry
 ```

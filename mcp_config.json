@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "qualitati": {
+      "serverUrl": "https://api.qualitati.com/mcp"
+    }
+  }
+}
