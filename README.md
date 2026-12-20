@@ -110,7 +110,6 @@ One plugin, two package layouts, shared skills:
 ```
 .claude-plugin/marketplace.json     Claude Code marketplace (this repo, plugin source "./")
 .claude-plugin/plugin.json          Claude Code plugin manifest
-.claude-plugin/icon.png             Claude directory icon
 .agents/plugins/marketplace.json    Codex marketplace (this repo, plugin path "./")
 .codex-plugin/plugin.json           Codex plugin manifest (mcpServers -> ./mcp.json)
 plugin.json  mcp.json               Codex / Agent Plugins (Open Plugins) manifest + MCP config
