@@ -2,10 +2,7 @@
   "mcpServers": {
     "qualitati": {
       "type": "http",
-      "url": "https://api.qualitati.com/mcp",
-      "headers": {
-        "Authorization": "Bearer ${QUALITATI_API_KEY}"
-      }
+      "url": "https://api.qualitati.com/mcp"
     }
   }
 }

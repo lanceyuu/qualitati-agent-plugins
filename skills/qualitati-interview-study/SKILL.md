@@ -53,4 +53,4 @@ Avoid leading or double-barrelled questions and jargon. Keep it under ~400 words
 
 - Never invent results, quotes or participant counts. If nothing has been completed yet, say so.
 - Do not create more than one project per request unless the user asked for several.
-- If a tool returns an authentication error, the user's `QUALITATI_API_KEY` is missing or revoked: point them to https://qualitati.com/profile → API keys.
+- If a tool returns an authentication error, the user is not signed in to QualiTaTi or the sign-in has expired: ask them to reconnect the QualiTaTi server (in Claude Code, run `/mcp` and choose Authenticate).

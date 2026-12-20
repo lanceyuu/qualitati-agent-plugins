@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "qualitati",
   "displayName": "QualiTaTi",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Set up AI-moderated interview studies and surveys on your QualiTaTi account, follow fieldwork, then read transcripts, themes and quotes.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [

@@ -7,21 +7,12 @@
     "url": "https://github.com/lanceyuu/qualitati-agent-plugins",
     "source": "github"
   },
-  "version": "1.0.3",
+  "version": "1.0.4",
   "websiteUrl": "https://qualitati.com/developers",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://api.qualitati.com/mcp",
-      "headers": [
-        {
-          "name": "Authorization",
-          "value": "Bearer qt_YOUR_QUALITATI_API_KEY",
-          "isSecret": true,
-          "isRequired": true,
-          "description": "Your personal QualiTaTi API key (create one at https://qualitati.com/profile), sent as a bearer token."
-        }
-      ]
+      "url": "https://api.qualitati.com/mcp"
     }
   ]
 }

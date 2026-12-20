@@ -6,11 +6,9 @@ One hosted [MCP](https://modelcontextprotocol.io) server does the work; this rep
 
 ## Prerequisites
 
-1. A QualiTaTi account — free tier is fine.
-2. A personal API key: **qualitati.com → Profile → API keys** (keys start with `qt_`). The key inherits your plan, quotas and billing; revoke it there any time.
-3. Put it in your shell: `export QUALITATI_API_KEY=qt_…`
+A QualiTaTi account; the free tier is fine. There is no API key to copy: the first time your client connects, a QualiTaTi page opens in your browser and asks you to approve access (OAuth 2.1 with dynamic client registration). The connection then uses your own plan, quotas and billing.
 
-Clients that implement MCP authorization (OAuth 2.1 with dynamic client registration) can skip the key entirely: point them at the server URL and a QualiTaTi consent page opens in your browser. Claude Code: `claude mcp add --transport http qualitati https://api.qualitati.com/mcp`, then `/mcp` → Authenticate.
+A client that cannot sign in through OAuth can send a personal API key instead (qualitati.com, Profile, API keys): add the header `Authorization: Bearer YOUR_API_KEY` to its config, with your key in place of `YOUR_API_KEY`.
 
 ## Install
 
@@ -21,26 +19,29 @@ Clients that implement MCP authorization (OAuth 2.1 with dynamic client registra
 /plugin install qualitati@qualitati-agent-plugins
 ```
 
-You get the `qualitati` MCP server (reads `QUALITATI_API_KEY`), the skills, and `/qualitati:new-study` and `/qualitati:results`. Without the plugin, the server alone:
+You get the `qualitati` MCP server, the skills, and `/qualitati:new-study` and `/qualitati:results`. Then run `/mcp`, choose the QualiTaTi server and **Authenticate**. Without the plugin, the server alone:
 
 ```
-claude mcp add --transport http qualitati https://api.qualitati.com/mcp \
-  --header "Authorization: Bearer $QUALITATI_API_KEY"
+claude mcp add --transport http qualitati https://api.qualitati.com/mcp
 ```
+
+### Claude (claude.ai and Claude Desktop)
+
+QualiTaTi is in Claude's connector directory: https://claude.ai/directory/qualitati
 
 ### Codex CLI / app
 
 ```
 codex plugin marketplace add lanceyuu/qualitati-agent-plugins
 codex plugin add qualitati@qualitati-agent-plugins
+codex mcp login qualitati
 ```
 
-Or configure the server directly in `~/.codex/config.toml`:
+Or configure the server directly in `~/.codex/config.toml`, then run `codex mcp login qualitati`:
 
 ```toml
 [mcp_servers.qualitati]
 url = "https://api.qualitati.com/mcp"
-bearer_token_env_var = "QUALITATI_API_KEY"
 ```
 
 ### OpenCode
@@ -51,8 +52,7 @@ bearer_token_env_var = "QUALITATI_API_KEY"
     "qualitati": {
       "type": "remote",
       "url": "https://api.qualitati.com/mcp",
-      "enabled": true,
-      "headers": { "Authorization": "Bearer {env:QUALITATI_API_KEY}" }
+      "enabled": true
     }
   }
 }
@@ -66,24 +66,7 @@ bearer_token_env_var = "QUALITATI_API_KEY"
 {
   "mcpServers": {
     "qualitati": {
-      "url": "https://api.qualitati.com/mcp",
-      "headers": { "Authorization": "Bearer qt_your_key_here" }
-    }
-  }
-}
-```
-
-### Claude Desktop
-
-Custom connectors cannot send a fixed header yet, so bridge with `mcp-remote` in `claude_desktop_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "qualitati": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "https://api.qualitati.com/mcp",
-               "--header", "Authorization: Bearer qt_your_key_here"]
+      "url": "https://api.qualitati.com/mcp"
     }
   }
 }
@@ -107,7 +90,7 @@ Then click **Authenticate** next to `qualitati` and approve the QualiTaTi page (
 
 ### MCP Registry
 
-Listed as `io.github.lanceyuu/qualitati` on the official [MCP Registry](https://registry.modelcontextprotocol.io) (`server.json` in this repo), so registry-aware clients and directories find it without any of the above.
+Listed as `io.github.lanceyuu/qualitati` on the official [MCP Registry](https://registry.modelcontextprotocol.io) (`server.json` in this repo), so registry-aware clients and directories find it without any of the above. It declares no header: clients sign in through OAuth.
 
 ## What the agent can do
 
@@ -127,8 +110,9 @@ One plugin, two package layouts, shared skills:
 ```
 .claude-plugin/marketplace.json     Claude Code marketplace (this repo, plugin source "./")
 .claude-plugin/plugin.json          Claude Code plugin manifest
+.claude-plugin/icon.png             Claude directory icon
 .agents/plugins/marketplace.json    Codex marketplace (this repo, plugin path "./")
-.codex-plugin/plugin.json           Codex plugin manifest (mcpServers -> ./mcp.json, so Codex reads the bearer_token_env_var form)
+.codex-plugin/plugin.json           Codex plugin manifest (mcpServers -> ./mcp.json)
 plugin.json  mcp.json               Codex / Agent Plugins (Open Plugins) manifest + MCP config
 .mcp.json                           Claude Code MCP config
 .antigravity-plugin/plugin.json     Antigravity plugin manifest
